@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLS Capstone Scenario - Editable Template</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            background-color: #ffffff;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: white;
+            min-height: 11in;
+            padding: 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2d5a3d 0%, #4a7c59 100%);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+            border-bottom: 4px solid #1e3d2b;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .header h2 {
+            font-size: 18px;
+            font-weight: normal;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        
+        .header input {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 16px;
+            text-align: center;
+            width: 300px;
+        }
+        
+        .header input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .confidential-banner {
+            background-color: #ffebee;
+            border: 2px solid #d32f2f;
+            color: #d32f2f;
+            text-align: center;
+            padding: 15px;
+            margin: 20px 30px;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        
+        .info-section {
+            display: flex;
+            margin: 20px 30px;
+            gap: 40px;
+        }
+        
+        .info-box {
+            flex: 1;
+            border-left: 4px solid #4a7c59;
+            padding-left: 15px;
+        }
+        
+        .info-box h3 {
+            color: #2d5a3d;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .info-line {
+            margin-bottom: 12px;
+        }
+        
+        .info-line label {
+            font-weight: 600;
+            color: #2d5a3d;
+        }
+        
+        .underline {
+            border-bottom: 1px solid #666;
+            display: inline-block;
+            min-width: 250px;
+            margin-left: 10px;
+        }
+        
+        .section-header {
+            background-color: #2d5a3d;
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 30px 0 0 0;
+        }
+        
+        .content-section {
+            padding: 20px 30px;
+        }
+        
+        .focus-box {
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .focus-label {
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 8px;
+        }
+        
+        .equipment-box {
+            background-color: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .equipment-label {
+            font-weight: bold;
+            color: #4a148c;
+            margin-bottom: 10px;
+        }
+        
+        .patient-info {
+            background-color: #e3f2fd;
+            border: 1px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .patient-info h4 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .patient-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .detail-group {
+            margin-bottom: 10px;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: #1976d2;
+        }
+        
+        .vitals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .vital-item {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .vital-label {
+            font-weight: bold;
+            color: #2d5a3d;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .vital-input {
+            font-size: 14px;
+            font-weight: bold;
+            color: #d32f2f;
+            border: 1px solid #ddd;
+            padding: 5px;
+            text-align: center;
+            width: 100%;
+            border-radius: 3px;
+        }
+        
+        .checklist {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .checklist h4 {
+            color: #2d5a3d;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        
+        .checklist-item {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox {
+            width: 15px;
+            height: 15px;
+            border: 2px solid #2d5a3d;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .failure-box {
+            background-color: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .failure-box h4 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+        
+        .result-section {
+            background-color: #f5f5f5;
+            border: 2px solid #757575;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .result-options {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 20px 0;
+        }
+        
+        .result-option {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .result-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #2d5a3d;
+            margin-right: 10px;
+        }
+        
+        .signature-line {
+            border-bottom: 2px solid #333;
+            width: 300px;
+            margin: 0 auto;
+            margin-top: 30px;
+        }
+        
+        .footer {
+            background-color: #f5f5f5;
+            border-top: 2px solid #2d5a3d;
+            padding: 15px 30px;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-top: 40px;
+        }
+        
+        .editable-input {
+            border: 1px solid #ddd;
+            padding: 5px 8px;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: inherit;
+            background: #fff;
+            min-width: 150px;
+        }
+        
+        .editable-textarea {
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: inherit;
+            background: #fff;
+            width: 100%;
+            min-height: 60px;
+            resize: vertical;
+        }
+        
+        .long-textarea {
+            min-height: 100px;
+        }
+        
+        .progression-box {
+            background-color: #e8f5e8;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .progression-title {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .warning-box {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning-title {
+            font-weight: bold;
+            color: #f57f17;
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            margin: 10px 0 10px 20px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .edit-instruction {
+            background-color: #e3f2fd;
+            border: 1px solid #2196f3;
+            padding: 10px;
+            margin: 10px 30px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #1976d2;
+        }
+        
+        @media print {
+            .container {
+                box-shadow: none;
+                margin: 0;
+                max-width: none;
+            }
+            .edit-instruction {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="edit-instruction">
+        <strong>Instructions:</strong> Fill in all the fields below, then use your browser's Print function and select "Save as PDF" to create your scenario document. All text fields are editable.
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Camp Community College</h1>
+            <h2>EMT Basic Capstone Clinical Competency Scenarios</h2>
+            <h3><input type="text" placeholder="Enter Scenario Title (e.g., Medical Scenario: Hypoglycemia)" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 5px 10px; border-radius: 3px; font-size: 16px; text-align: center; width: 400px;"></h3>
+        </div>
+
+        <div class="confidential-banner">
+            CONFIDENTIAL - INSTRUCTOR COPY
+        </div>
+
+        <div class="info-section">
+            <div class="info-box">
+                <h3>Proctor Information</h3>
+                <div class="info-line">
+                    <label>Name:</label>
+                    <span class="underline"></span>
+                </div>
+                <div class="info-line">
+                    <label>Date:</label>
+                    <span class="underline"></span>
+                </div>
+            </div>
+            <div class="info-box">
+                <h3>Candidate Information</h3>
+                <div class="info-line">
+                    <label>Name:</label>
+                    <span class="underline"></span>
+                </div>
+                <div class="info-line">
+                    <label>Signature:</label>
+                    <span class="underline"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">1. SCENARIO OVERVIEW</div>
+        <div class="content-section">
+            <div class="focus-box">
+                <div class="focus-label">Scenario Focus:</div>
+                <textarea class="editable-textarea" placeholder="Enter the main focus of this scenario (e.g., Assessment and management of severe anaphylaxis requiring epinephrine administration, airway management, and ongoing reassessment at the BLS level.)"></textarea>
+            </div>
+
+            <div class="equipment-box">
+                <div class="equipment-label">Required or Recommended Equipment:</div>
+                <textarea class="editable-textarea long-textarea" placeholder="Enter equipment list:
+• Simulation mannequin/standardized patient
+• Pulse oximeter
+• Blood pressure cuff and stethoscope
+• Oxygen delivery devices (NRB, NC, BVM)
+• Suction unit
+• Other specific equipment..."></textarea>
+            </div>
+        </div>
+
+        <div class="section-header">2. PATIENT INFORMATION</div>
+        <div class="content-section">
+            <div class="patient-info">
+                <h4>Patient Demographics</h4>
+                <div class="patient-details">
+                    <div class="detail-group">
+                        <span class="detail-label">Patient:</span> <input type="text" class="editable-input" placeholder="Patient Name"><br><br>
+                        <span class="detail-label">Age:</span> <input type="text" class="editable-input" placeholder="Age"><br><br>
+                        <span class="detail-label">Gender:</span> <input type="text" class="editable-input" placeholder="Gender">
+                    </div>
+                    <div class="detail-group">
+                        <span class="detail-label">Medical History:</span> <input type="text" class="editable-input" placeholder="Medical History"><br><br>
+                        <span class="detail-label">Medications:</span> <input type="text" class="editable-input" placeholder="Current Medications"><br><br>
+                        <span class="detail-label">Allergies:</span> <input type="text" class="editable-input" placeholder="Known Allergies">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">3. SCENARIO PRESENTATION</div>
+        <div class="content-section">
+            <p><strong>Scene Setup:</strong></p>
+            <textarea class="editable-textarea" placeholder="Describe the scene setup (e.g., You are called to a local coffee shop for a 'man having trouble breathing.' The manager states...)"></textarea>
+            
+            <p><strong>Mechanism of Injury/Nature of Illness:</strong></p>
+            <textarea class="editable-textarea" placeholder="Describe the mechanism of injury or nature of illness"></textarea>
+            
+            <p><strong>Initial Patient Presentation:</strong></p>
+            <textarea class="editable-textarea" placeholder="Describe how the patient appears and behaves initially"></textarea>
+            
+            <p><strong>Bystander/Family Information:</strong></p>
+            <textarea class="editable-textarea" placeholder="What do bystanders, family members, or coworkers report?"></textarea>
+        </div>
+
+        <div class="section-header">4. INITIAL VITAL SIGNS</div>
+        <div class="content-section">
+            <div class="vitals-grid">
+                <div class="vital-item">
+                    <div class="vital-label">BP</div>
+                    <input type="text" class="vital-input" placeholder="120/80 mmHg">
+                </div>
+                <div class="vital-item">
+                    <div class="vital-label">HR</div>
+                    <input type="text" class="vital-input" placeholder="90 bpm">
+                </div>
+                <div class="vital-item">
+                    <div class="vital-label">RR</div>
+                    <input type="text" class="vital-input" placeholder="16 (normal)">
+                </div>
+                <div class="vital-item">
+                    <div class="vital-label">SpO₂</div>
+                    <input type="text" class="vital-input" placeholder="98%">
+                </div>
+                <div class="vital-item">
+                    <div class="vital-label">BGL</div>
+                    <input type="text" class="vital-input" placeholder="100 mg/dl">
+                </div>
+                <div class="vital-item">
+                    <div class="vital-label">Temp/GCS</div>
+                    <input type="text" class="vital-input" placeholder="98.6°F">
+                </div>
+            </div>
+            <p><strong>Mental Status:</strong> <input type="text" class="editable-input" placeholder="Alert and oriented x4"></p>
+            <p><strong>Skin:</strong> <input type="text" class="editable-input" placeholder="Warm, dry, normal color"></p>
+            <p><strong>Physical Findings:</strong> <input type="text" class="editable-input" placeholder="No obvious trauma, etc."></p>
+        </div>
+
+        <div class="section-header">5. SCENARIO PROGRESSION</div>
+        <div class="content-section">
+            <div class="warning-box">
+                <div class="warning-title">Critical Teaching Points:</div>
+                <textarea class="editable-textarea" placeholder="Enter key teaching points for this scenario"></textarea>
+            </div>
+
+            <div class="progression-box">
+                <div class="progression-title">If Appropriate Treatment Provided:</div>
+                <textarea class="editable-textarea long-textarea" placeholder="Describe how the patient improves with proper treatment:
+
+5-minute reassessment:
+• BP: improved values
+• HR: improved values
+• Patient response to treatment
+
+10-minute reassessment:
+• Further improvements
+• Patient statements"></textarea>
+            </div>
+
+            <div class="failure-box">
+                <h4>If Inadequate or Delayed Treatment:</h4>
+                <textarea class="editable-textarea" placeholder="Describe how the patient deteriorates without proper treatment"></textarea>
+            </div>
+        </div>
+
+        <div class="section-header">6. MOULAGE/POSITIONING REQUIREMENTS</div>
+        <div class="content-section">
+            <textarea class="editable-textarea long-textarea" placeholder="Describe moulage and positioning requirements:
+• Position: 
+• Appearance: 
+• Behavior: 
+• Props:
+• Special effects needed:"></textarea>
+        </div>
+
+        <div class="section-header">7. EVALUATION CRITERIA</div>
+        <div class="content-section">
+            <div class="checklist">
+                <h4>Critical Actions (Must Complete)</h4>
+                <textarea class="editable-textarea long-textarea" placeholder="List critical actions that students must complete:
+• BSI/Scene safety assessment
+• Recognition of [condition]
+• Appropriate [specific intervention]
+• [Additional critical actions...]
+
+Use checkbox format in final document"></textarea>
+            </div>
+
+            <div class="checklist">
+                <h4>Secondary Actions</h4>
+                <textarea class="editable-textarea long-textarea" placeholder="List secondary actions:
+• Complete primary assessment
+• Obtains SAMPLE history
+• [Additional secondary actions...]"></textarea>
+            </div>
+
+            <div class="failure-box">
+                <h4>Automatic Failure Points:</h4>
+                <textarea class="editable-textarea" placeholder="List automatic failure criteria:
+• Failure to recognize [critical condition]
+• Failure to [critical intervention]
+• Major safety violation"></textarea>
+            </div>
+        </div>
+
+        <div class="section-header">8. SCENARIO CHALLENGES/TEACHING POINTS</div>
+        <div class="content-section">
+            <p><strong>Key Learning Objectives:</strong></p>
+            <textarea class="editable-textarea" placeholder="List key learning objectives"></textarea>
+
+            <p><strong>Potential Student Challenges:</strong></p>
+            <textarea class="editable-textarea" placeholder="List potential challenges students may face"></textarea>
+
+            <p><strong>Instructor Cues:</strong></p>
+            <textarea class="editable-textarea" placeholder="List instructor cues and prompts"></textarea>
+        </div>
+
+        <div class="section-header">9. FINAL ASSESSMENT RESULT</div>
+        <div class="content-section">
+            <div class="result-section">
+                <div class="result-options">
+                    <div class="result-option">
+                        <div class="result-checkbox"></div>
+                        PASS
+                    </div>
+                    <div class="result-option">
+                        <div class="result-checkbox"></div>
+                        FAIL
+                    </div>
+                </div>
+
+                <p><strong>Comments:</strong></p>
+                <div style="border: 1px solid #ccc; height: 100px; margin: 15px 0; background: white;"></div>
+
+                <p><strong>Medical Director Approval:</strong></p>
+                <div class="signature-line"></div>
+                <p style="margin-top: 5px; font-size: 12px;">Signature</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Camp Community College EMT-Basic Program - Capstone Scenarios<br>
+            Updated: 2025
+        </div>
+    </div>
+</body>
+</html>
